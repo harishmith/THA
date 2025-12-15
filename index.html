@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Box Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+        }
+        input[type="text"] {
+            width: 300px;
+            padding: 10px;
+            font-size: 16px;
+        }
+        input[type="submit"] {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin-left: 5px;
+            cursor: pointer;
+        }
+        #result {
+            margin-top: 30px;
+            font-size: 20px;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Search Box</h2>
+
+    <form onsubmit="displaySearch(event)">
+        <input type="text" id="searchInput" placeholder="Type something..." required>
+        <input type="submit" value="Search">
+    </form>
+
+    <div id="result"></div>
+
+    <script>
+        function displaySearch(event) {
+            event.preventDefault(); // Prevent page reload
+            const query = document.getElementById("searchInput").value;
+            document.getElementById("result").innerHTML = 
+                "You searched for: <b>" + query + "</b>";
+        }
+    </script>
+
+</body>
+</html>
